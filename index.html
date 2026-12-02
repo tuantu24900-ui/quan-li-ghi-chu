@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghi chú cá nhân</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">✎</span><div><b>NoteSpace</b><small>Ghi chú cá nhân</small></div></div>
+      <button class="nav-item active" data-filter="all">▦ &nbsp; Tất cả ghi chú</button>
+      <button class="nav-item" data-filter="important">★ &nbsp; Quan trọng</button>
+      <button class="nav-item" data-filter="study">▤ &nbsp; Học tập</button>
+      <button class="nav-item" data-filter="work">▣ &nbsp; Công việc</button>
+      <div class="sidebar-bottom">
+        <p class="muted">MẸO NHỎ</p>
+        <p class="tip">Ghi lại ý tưởng ngay khi bạn nghĩ đến. Những điều nhỏ hôm nay có thể tạo nên kết quả lớn ngày mai.</p>
+        <button id="themeBtn" class="theme-btn">☾ &nbsp; Đổi giao diện</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">KHÔNG GIAN CỦA BẠN</p><h1>Ghi chú của tôi</h1></div>
+        <button id="addBtn" class="primary">＋ Tạo ghi chú</button>
+      </header>
+      <section class="stats">
+        <div class="stat-card"><span>Tổng ghi chú</span><b id="totalCount">10</b></div>
+        <div class="stat-card"><span>Quan trọng</span><b id="importantCount">0</b></div>
+        <div class="stat-card"><span>Đã cập nhật hôm nay</span><b id="todayCount">0</b></div>
+      </section>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="⌕  Tìm kiếm ghi chú...">
+        <select id="sortSelect" aria-label="Sắp xếp">
+          <option value="newest">Mới cập nhật</option>
+          <option value="oldest">Cũ nhất</option>
+          <option value="az">Tên A – Z</option>
+        </select>
+      </div>
+      <div class="section-heading"><h2 id="listTitle">Tất cả ghi chú</h2><span id="resultCount" class="muted"></span></div>
+      <section id="notesGrid" class="notes-grid"></section>
+      <p id="emptyState" class="empty hidden">Chưa có ghi chú phù hợp. Hãy tạo ghi chú mới nhé!</p>
+      <footer>NoteSpace · Dữ liệu được lưu trên trình duyệt của bạn</footer>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <form id="noteForm" class="modal-card">
+      <div class="modal-head"><h2 id="modalTitle">Tạo ghi chú</h2><button type="button" id="closeModal" class="close">×</button></div>
+      <label for="noteTitle">Tiêu đề</label>
+      <input id="noteTitle" maxlength="80" required placeholder="Nhập tiêu đề ghi chú">
+      <label for="noteCategory">Danh mục</label>
+      <select id="noteCategory"><option value="study">Học tập</option><option value="work">Công việc</option><option value="personal">Cá nhân</option></select>
+      <label for="noteContent">Nội dung</label>
+      <textarea id="noteContent" rows="7" required placeholder="Viết nội dung của bạn..."></textarea>
+      <label class="check-label"><input id="noteImportant" type="checkbox"> Đánh dấu quan trọng</label>
+      <div class="modal-actions"><button type="button" id="cancelBtn" class="secondary">Hủy</button><button class="primary" type="submit">Lưu ghi chú</button></div>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
